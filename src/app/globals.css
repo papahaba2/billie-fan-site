@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — Billie Eilish fan site
+   Цветовая схема: чёрный / неон-зелёный / белый + liquid glass
+   ============================================================ */
+
+:root {
+  /* --- Colors --- */
+  --background: #000000;
+  --foreground: #ffffff;
+  --neon: #00ff88;
+  --neon-dim: #00cc6d;
+  --muted: rgba(255, 255, 255, 0.55);
+  --muted-strong: rgba(255, 255, 255, 0.72);
+
+  /* --- Liquid glass --- */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-bg-hover: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-blur: 16px;
+
+  /* --- Accents / states --- */
+  --danger: #ff4d6a;
+  --warning: #ffc53d;
+
+  /* --- Glow --- */
+  --glow-neon: 0 0 24px rgba(0, 255, 136, 0.45);
+  --glow-neon-soft: 0 0 48px rgba(0, 255, 136, 0.2);
+
+  /* --- Radii --- */
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon: var(--neon);
+  --color-neon-dim: var(--neon-dim);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-glass: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-syne);
+
+  --shadow-glow: var(--glow-neon);
+  --shadow-glow-soft: var(--glow-neon-soft);
+
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--neon);
+  color: #000000;
+}
+
+/* Neon scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.35);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 136, 0.6);
+}
+
+/* ============================================================
+   Custom utilities (Tailwind v4 @utility)
+   Использование: <div className="glass">, <div className="glow-neon">
+   ============================================================ */
+
+/* Liquid glass panel */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+/* Чуть более плотное стекло — для карточек/шапки */
+@utility glass-strong {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Неоновое свечение текстом */
+@utility text-glow {
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.55), 0 0 60px rgba(0, 255, 136, 0.25);
+}
+
+/* Неоновая обводка-свечение вокруг элемента */
+@utility glow-neon {
+  box-shadow: var(--glow-neon);
+}
+
+@utility glow-neon-soft {
+  box-shadow: var(--glow-neon-soft);
+}
+
+/* Скрытый фокус для мыши, видимый для клавиатуры (a11y) */
+@utility focus-ring {
+  outline: none;
+}
+@utility focus-visible-neon {
+  &:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 3px;
+  }
+}
+
+/* Плавное появление для prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
