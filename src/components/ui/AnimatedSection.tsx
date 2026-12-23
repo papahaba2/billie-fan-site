@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -12,11 +12,6 @@ interface AnimatedSectionProps {
   /** Сдвиг снизу, px */
   y?: number;
 }
-
-const variants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
 
 /**
  * Секция с fade-in анимацией при попадании во вьюпорт.

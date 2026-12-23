@@ -60,8 +60,14 @@ export function NeonButton(props: NeonButtonProps) {
     );
   }
 
-  const { href: _ignored, variant: _v, size: _s, children: _c, className: _cn, ...rest } =
-    props as NeonButtonButtonProps & { href?: undefined };
+  // Убираем наши пропсы, чтобы не попали в DOM <button>
+  const { href: _1, variant: _2, size: _3, children: _4, className: _5, ...rest } =
+    props as NeonButtonButtonProps;
+  void _1;
+  void _2;
+  void _3;
+  void _4;
+  void _5;
   return (
     <button className={classes} {...rest}>
       {children}

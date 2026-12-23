@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { NAV_ITEMS, d } from "@/lib/i18n";
 import { useUiStore } from "@/store/use-ui-store";
 
@@ -12,13 +11,11 @@ const SOCIALS = [
   { label: "TikTok", href: "https://www.tiktok.com/@billieeilish" },
 ] as const;
 
+// Год копирайта фиксирован — new Date() в клиентском рендере нельзя при prerender (Next 16)
+const YEAR = "2026";
+
 export function Footer() {
   const locale = useUiStore((s) => s.locale);
-  // Год читаем в effect: new Date() в клиентском рендере нельзя при prerender (Next 16)
-  const [year, setYear] = useState("2026");
-  useEffect(() => {
-    setYear(String(new Date().getFullYear()));
-  }, []);
 
   return (
     <footer className="glass-strong mt-auto border-t border-white/10">
@@ -74,7 +71,7 @@ export function Footer() {
 
         <div className="mt-10 border-t border-white/10 pt-6">
           <p className="text-xs leading-relaxed text-muted">
-            © {year} Billie Eilish Fan Site. {d("footer.disclaimer", locale)}
+            © {YEAR} Billie Eilish Fan Site. {d("footer.disclaimer", locale)}
           </p>
         </div>
       </div>
