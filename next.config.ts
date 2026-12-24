@@ -1,8 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // GitHub Pages serves this project from /billie-fan-site/.
+  output: "export",
+  basePath: "/billie-fan-site",
+  trailingSlash: true,
+  images: {
+    // The default Next.js image optimizer requires a server, which GitHub Pages
+    // does not provide. Keep images as static files instead.
+    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com" },
+      { protocol: "https", hostname: "img.youtube.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "**.supabase.co", pathname: "/storage/v1/object/public/**" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -10,15 +23,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  images: {
-    // Разрешённые внешние источники изображений (галерея, обложки, превью)
-    remotePatterns: [
-      { protocol: "https", hostname: "i.ytimg.com" },
-      { protocol: "https", hostname: "img.youtube.com" },
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "**.supabase.co", pathname: "/storage/v1/object/public/**" },
-    ],
   },
 };
 
